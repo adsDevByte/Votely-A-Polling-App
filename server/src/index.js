@@ -14,7 +14,7 @@ const socketHandler  = require('./socket');
 const app    = express();
 const server = http.createServer(app);
 
-
+// ================= SOCKET.IO =================
 const io = new Server(server, {
   cors: {
     origin: process.env.CLIENT_URL || true,
@@ -25,7 +25,7 @@ const io = new Server(server, {
 
 socketHandler(io);
 
-
+// ================= MIDDLEWARE =================
 app.use(cors({
   origin: process.env.CLIENT_URL || true,
   credentials: true,
@@ -39,39 +39,36 @@ app.use((req, _res, next) => {
   next();
 });
 
-
+// ================= API ROUTES =================
 app.use('/api/auth',      authRoutes);
 app.use('/api/polls',     pollRoutes);
 app.use('/api/responses', responseRoutes);
 
-// Health check (important for Railway)
+// Health check (for Railway)
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok' });
 });
 
-// Root route (for testing deployment)
-app.get('/', (_req, res) => {
-  res.send('Votely backend running 🚀');
-});
-
-
+// ================= FRONTEND SERVING =================
 if (process.env.NODE_ENV === 'production') {
-  app.use(express.static(path.join(__dirname, '../public')));
+  const publicPath = path.join(__dirname, '../public');
 
+  app.use(express.static(publicPath));
+
+  // React Router support
   app.get('*', (req, res) => {
-    res.sendFile(path.join(__dirname, '../public', 'index.html'));
+    res.sendFile(path.join(publicPath, 'index.html'));
   });
 }
 
-
+// ================= SERVER START =================
 const PORT = process.env.PORT || 3001;
 
-// Start server FIRST (critical for Railway)
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`🚀 Server running on port ${PORT}`);
 });
 
-
+// ================= DATABASE =================
 mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/pollify')
   .then(() => {
     console.log('✅ MongoDB connected');
