@@ -1,0 +1,132 @@
+.page { min-height: calc(100vh - 60px); padding: 40px 24px; background: radial-gradient(ellipse at top, rgba(124,92,252,0.05) 0%, transparent 50%); }
+
+.container { max-width: 760px; margin: 0 auto; }
+
+.pageHeader { margin-bottom: 36px; }
+.pageHeader h1 { font-size: 30px; font-weight: 800; }
+.pageHeader p  { color: var(--text2); margin-top: 6px; }
+
+.form { display: flex; flex-direction: column; gap: 24px; }
+
+.section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: fadeIn 0.3s ease;
+}
+
+.sectionHead { display: flex; align-items: center; justify-content: space-between; }
+.sectionTitle { font-size: 16px; font-weight: 700; }
+.qCount { font-size: 12px; color: var(--text2); background: var(--surface2); padding: 3px 10px; border-radius: 100px; }
+
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 13px; font-weight: 500; color: var(--text2); }
+.field input, .field textarea, .field select {
+  padding: 10px 14px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  transition: border-color var(--transition);
+  resize: vertical;
+}
+.field input:focus, .field textarea:focus { border-color: var(--accent); }
+.field input::placeholder, .field textarea::placeholder { color: var(--text2); opacity: 0.5; }
+
+.hint { font-size: 12px; color: var(--text2); margin-top: 4px; }
+
+.toggle { display: flex; background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.toggleBtn {
+  flex: 1; padding: 8px 12px;
+  background: transparent; border: none;
+  color: var(--text2); font-size: 13px; font-weight: 500;
+  transition: all var(--transition); cursor: pointer;
+}
+.toggleActive { background: var(--accent); color: #fff; }
+
+/* Questions */
+.questionCard {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: fadeIn 0.2s ease;
+}
+
+.qHeader { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.qNum { font-family: var(--font-head); font-size: 13px; font-weight: 700; color: var(--accent2); background: var(--accent-glow); padding: 3px 10px; border-radius: 6px; }
+.qActions { display: flex; align-items: center; gap: 12px; }
+
+.checkLabel { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text2); cursor: pointer; user-select: none; }
+.checkLabel input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; }
+
+.removeBtn {
+  width: 26px; height: 26px;
+  background: var(--red-bg); border: none;
+  color: var(--red); border-radius: 6px; font-size: 12px;
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity var(--transition);
+}
+.removeBtn:hover { opacity: 0.8; }
+
+.optionsList { display: flex; flex-direction: column; gap: 8px; }
+.optionRow { display: flex; align-items: center; gap: 8px; }
+.optionBullet { color: var(--text2); font-size: 16px; flex-shrink: 0; }
+.optionRow input { flex: 1; padding: 8px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; color: var(--text); transition: border-color var(--transition); }
+.optionRow input:focus { border-color: var(--accent); }
+.removeOpt { width: 24px; height: 24px; background: transparent; border: none; color: var(--text2); font-size: 12px; border-radius: 4px; flex-shrink: 0; transition: color var(--transition); }
+.removeOpt:hover { color: var(--red); }
+
+.addOptBtn {
+  align-self: flex-start;
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px dashed var(--border2);
+  color: var(--text2); font-size: 13px;
+  border-radius: 8px;
+  transition: all var(--transition);
+}
+.addOptBtn:hover { border-color: var(--accent); color: var(--accent2); }
+
+.addQBtn {
+  padding: 12px;
+  background: transparent;
+  border: 2px dashed var(--border2);
+  color: var(--text2); font-size: 14px;
+  border-radius: var(--radius);
+  width: 100%;
+  transition: all var(--transition);
+}
+.addQBtn:hover { border-color: var(--accent); color: var(--accent2); background: var(--accent-glow); }
+
+.formFooter { display: flex; gap: 12px; justify-content: flex-end; }
+
+.cancelBtn {
+  padding: 11px 24px;
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--text2); font-size: 14px; border-radius: 8px;
+  transition: all var(--transition);
+}
+.cancelBtn:hover { background: var(--surface2); }
+
+.submitBtn {
+  padding: 11px 28px;
+  background: var(--accent); border: none;
+  color: #fff; font-size: 14px; font-weight: 600;
+  border-radius: 8px;
+  display: flex; align-items: center; gap: 8px;
+  transition: all var(--transition);
+  font-family: var(--font-head);
+}
+.submitBtn:hover:not(:disabled) { opacity: 0.9; box-shadow: var(--shadow-accent); }
+.submitBtn:disabled { opacity: 0.6; cursor: not-allowed; }

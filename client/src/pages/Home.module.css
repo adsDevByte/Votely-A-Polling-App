@@ -1,0 +1,151 @@
+.page { min-height: calc(100vh - 60px); padding: 0 24px; overflow: hidden; position: relative; }
+
+
+.blob1, .blob2, .blob3 { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; }
+.blob1 { width: 500px; height: 500px; top: -100px; left: -100px; background: radial-gradient(circle, rgba(124,92,252,0.25), transparent 70%); }
+.blob2 { width: 400px; height: 400px; top: 200px; right: -80px; background: radial-gradient(circle, rgba(45,212,160,0.2), transparent 70%); }
+.blob3 { width: 350px; height: 350px; bottom: 300px; left: 30%; background: radial-gradient(circle, rgba(244,92,127,0.15), transparent 70%); }
+.grid {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 40px 40px; pointer-events: none; z-index: 0;
+}
+
+
+.hero {
+  position: relative; z-index: 1;
+  max-width: 720px; margin: 0 auto;
+  padding: 100px 0 80px; text-align: center;
+  animation: fadeUp 0.6s ease both;
+}
+
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 16px;
+  background: linear-gradient(135deg, rgba(124,92,252,0.15), rgba(45,212,160,0.1));
+  border: 1px solid rgba(124,92,252,0.35); border-radius: 100px;
+  font-size: 12px; font-weight: 600; color: #9d7fff;
+  letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 32px;
+}
+.badgeDot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #2dd4a0; box-shadow: 0 0 8px #2dd4a0;
+  animation: pulse 2s ease infinite;
+}
+
+.title { font-size: clamp(52px, 8vw, 88px); font-weight: 800; color: var(--text); margin-bottom: 24px; line-height: 1.05; }
+
+.gradientText {
+  background: linear-gradient(135deg, #7c5cfc 0%, #f45c7f 40%, #f5c542 75%, #2dd4a0 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+.sub { font-size: 18px; color: var(--text2); line-height: 1.75; max-width: 520px; margin: 0 auto 44px; }
+
+.actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+.cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 30px;
+  background: linear-gradient(135deg, #7c5cfc, #f45c7f);
+  color: #fff; font-size: 15px; font-weight: 700; border-radius: 12px;
+  transition: all 0.2s ease; box-shadow: 0 4px 24px rgba(124,92,252,0.35);
+  font-family: var(--font-head);
+}
+.cta:hover { transform: translateY(-2px); box-shadow: 0 8px 36px rgba(124,92,252,0.5); }
+
+.ghost {
+  display: inline-flex; align-items: center;
+  padding: 14px 30px; background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border2); color: var(--text2);
+  font-size: 15px; font-weight: 500; border-radius: 12px; transition: all 0.2s ease;
+}
+.ghost:hover { border-color: rgba(124,92,252,0.5); color: var(--text); background: rgba(124,92,252,0.08); }
+
+/* Stats */
+.statsSection { position: relative; z-index: 1; max-width: 960px; margin: 0 auto 80px; text-align: center; }
+
+.statsLabel { font-size: 12px; color: var(--text2); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; margin-bottom: 24px; opacity: 0.7; }
+
+.statsGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 700px) { .statsGrid { grid-template-columns: repeat(2, 1fr); } }
+
+.statCard {
+  position: relative; border-radius: 20px; padding: 32px 20px;
+  text-align: center; overflow: hidden; border: 1px solid transparent;
+  transition: transform 0.2s ease; animation: fadeUp 0.5s ease both;
+}
+.statCard:hover { transform: translateY(-4px); }
+
+.statCard1 { background: linear-gradient(135deg, rgba(124,92,252,0.12), rgba(124,92,252,0.04)); border-color: rgba(124,92,252,0.25); }
+.statCard2 { background: linear-gradient(135deg, rgba(45,212,160,0.12), rgba(45,212,160,0.04)); border-color: rgba(45,212,160,0.25); }
+.statCard3 { background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(56,189,248,0.04)); border-color: rgba(56,189,248,0.25); }
+.statCard4 { background: linear-gradient(135deg, rgba(245,197,66,0.12), rgba(245,197,66,0.04)); border-color: rgba(245,197,66,0.25); }
+
+.statGlow { position: absolute; inset: 0; border-radius: 20px; opacity: 0; transition: opacity 0.2s; }
+.statCard1 .statGlow { background: radial-gradient(circle at 50% 0%, rgba(124,92,252,0.15), transparent 60%); }
+.statCard2 .statGlow { background: radial-gradient(circle at 50% 0%, rgba(45,212,160,0.15), transparent 60%); }
+.statCard3 .statGlow { background: radial-gradient(circle at 50% 0%, rgba(56,189,248,0.15), transparent 60%); }
+.statCard4 .statGlow { background: radial-gradient(circle at 50% 0%, rgba(245,197,66,0.15), transparent 60%); }
+.statCard:hover .statGlow { opacity: 1; }
+
+.statIcon { font-size: 32px; margin-bottom: 12px; display: block; }
+.statNumber { font-size: clamp(28px, 4vw, 40px); font-weight: 800; color: var(--text); font-family: var(--font-head); line-height: 1; margin-bottom: 8px; }
+.statLabel { font-size: 13px; color: var(--text2); font-weight: 500; }
+
+/* Features */
+.features {
+  position: relative; z-index: 1;
+  max-width: 960px; margin: 0 auto 80px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;
+}
+
+.card {
+  position: relative; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 20px; padding: 28px;
+  transition: border-color 0.2s, transform 0.2s; overflow: hidden;
+  animation: fadeUp 0.4s ease both;
+}
+.card:hover { border-color: var(--border2); transform: translateY(-3px); }
+
+.cardIconWrap {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 52px; height: 52px; border-radius: 14px; margin-bottom: 16px;
+}
+.icon { font-size: 24px; }
+.card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+.card p  { font-size: 14px; color: var(--text2); line-height: 1.65; }
+
+.cardAccent { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; opacity: 0; transition: opacity 0.2s; border-radius: 0 0 20px 20px; }
+.card:hover .cardAccent { opacity: 1; }
+
+
+.ctaBanner {
+  position: relative; z-index: 1;
+  max-width: 960px; margin: 0 auto 80px;
+  border-radius: 24px; overflow: hidden;
+  background: linear-gradient(135deg, rgba(124,92,252,0.2), rgba(244,92,127,0.15), rgba(45,212,160,0.1));
+  border: 1px solid rgba(124,92,252,0.3);
+  padding: 60px 40px; text-align: center;
+}
+.ctaBannerInner h2 { font-size: clamp(24px, 4vw, 36px); font-weight: 800; color: var(--text); margin-bottom: 12px; }
+.ctaBannerInner p  { font-size: 16px; color: var(--text2); margin-bottom: 32px; }
+.ctaBannerBtn {
+  display: inline-flex; align-items: center;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, #7c5cfc, #f45c7f);
+  color: #fff; font-size: 15px; font-weight: 700; border-radius: 12px;
+  transition: all 0.2s ease; box-shadow: 0 4px 24px rgba(124,92,252,0.4);
+  font-family: var(--font-head);
+}
+.ctaBannerBtn:hover { transform: translateY(-2px); box-shadow: 0 8px 36px rgba(124,92,252,0.55); }
+
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px #2dd4a0; }
+  50%       { opacity: 0.6; box-shadow: 0 0 16px #2dd4a0; }
+}

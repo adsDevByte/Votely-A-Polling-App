@@ -1,0 +1,71 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  height: 60px;
+  background: rgba(6,11,20,0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-head);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.03em;
+}
+
+.logoMark {
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.link {
+  padding: 6px 14px;
+  color: var(--text2);
+  font-size: 14px;
+  transition: color var(--transition);
+  border-radius: 8px;
+}
+.link:hover { color: var(--text); background: var(--surface); }
+
+.btn {
+  padding: 7px 16px;
+  background: linear-gradient(135deg, #0ea5e9, #22d3ee);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: opacity var(--transition), box-shadow var(--transition);
+  box-shadow: 0 2px 12px rgba(14,165,233,0.3);
+}
+.btn:hover { opacity: 0.9; box-shadow: 0 4px 20px rgba(14,165,233,0.45); }
+
+.logout {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text2);
+  font-size: 13px;
+  border-radius: 8px;
+  transition: all var(--transition);
+}
+.logout:hover { background: var(--red-bg); border-color: var(--red); color: var(--red); }
